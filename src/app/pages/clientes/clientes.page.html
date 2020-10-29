@@ -1,0 +1,119 @@
+<ion-header no-border>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>CLIENTES</ion-title>
+  </ion-toolbar>
+  <ion-searchbar animated
+                 (ionChange)="buscar($event)"></ion-searchbar>
+</ion-header>
+
+<ion-content>
+      <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+              <ion-refresher-content></ion-refresher-content>
+      </ion-refresher>
+
+    <div *ngIf="!esqueleto">
+    <ion-item-group *ngFor="let group of groupedContacts | filtroClientes:textoBuscar">
+        <ion-item-divider light>{{group.letter}}</ion-item-divider>
+        <ion-item-sliding *ngFor="let contact of group.items">
+        <ion-item>
+
+                <ion-label class="ion-text-wrap">
+                        <ion-text color="primary">
+                          <h3>{{contact.codigo}}</h3>
+                        </ion-text>
+                        <p>{{contact.razonsocial}}</p>
+                        <ion-text color="secondary">
+                          <p>{{contact.correo}}</p>
+                        </ion-text>
+                </ion-label>
+        </ion-item>
+        <ion-item-options side="start">
+            <ion-button fill="clear" (click)="editar(contact)" >
+                <ion-icon color="primary" name="create"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" (click)="eliminar(contact)" >
+                <ion-icon color="danger" name="remove-circle"></ion-icon>
+            </ion-button>
+        </ion-item-options>
+        </ion-item-sliding>
+    </ion-item-group>
+    </div>
+
+  <ion-list *ngIf="esqueleto">
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+            <ion-item *ngFor="let item of [1,1]"
+                        class="animated flash slow infinite">
+                        <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+                        </ion-label>
+            </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="abrirModal()" >
+          <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

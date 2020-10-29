@@ -1,0 +1,40 @@
+<ion-app>
+    <ion-menu side="start" 
+              menuId="first"
+              contentId="principal">
+        <ion-header>
+          <ion-toolbar color="primary">
+            <ion-title>Menu</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+            <div class="logoDiv">
+                <img src="../assets/img/DTiWareAlta1.png" class="LogoImg" />
+              </div>
+            <ion-list>
+                <!-- for sliding item  -->
+                <ion-item-group *ngFor="let item of menu">
+                    <ion-item [routerLink]="item.url">
+                        <ion-avatar slot="start">
+                            <ion-icon name="{{item.icon}}"></ion-icon>
+                        </ion-avatar>
+                        <ion-label>
+                            {{item.title}}
+                        </ion-label>
+                    </ion-item>
+                </ion-item-group>
+                <ion-item-group >
+                  <ion-item (click)="salir()">
+                      <ion-avatar slot="start">
+                          <ion-icon name="exit"></ion-icon>
+                      </ion-avatar>
+                      <ion-label>
+                          Salir
+                      </ion-label>
+                  </ion-item>
+              </ion-item-group>
+            </ion-list>
+        </ion-content>
+      </ion-menu>
+  <ion-router-outlet id="principal"></ion-router-outlet>
+</ion-app>

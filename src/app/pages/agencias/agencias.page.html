@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>AGENCIAS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+ <ion-list *ngIf="!esqueleto">
+
+  <ion-item   *ngFor="let item of listaAgenciaUsuario" (click)="agencia(item)">
+
+    <ion-label class="ion-text-wrap">
+            <ion-text color="primary">
+              <h3>{{item.agencia.nombreAgencia}}</h3>
+            </ion-text>
+            <p>{{item.agencia.empresa.ruc}}</p>
+            <ion-text color="secondary">
+              <p>{{item.agencia.empresa.nombreComercial}}</p>
+            </ion-text>
+    </ion-label>
+</ion-item>
+
+ </ion-list>
+
+  <ion-list *ngIf="esqueleto">
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+            <ion-item *ngFor="let item of [1,1]"
+                        class="animated flash slow infinite">
+                        <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+                        </ion-label>
+            </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+        <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+        <ion-item *ngFor="let item of [1,1]"
+                    class="animated flash slow infinite">
+             <ion-label class="ion-text-wrap">
+                                <ion-text color="primary">
+                                  <h3><ion-skeleton-text width="30%">|</ion-skeleton-text></h3>
+                                </ion-text>
+                                <p><ion-skeleton-text width="70%">|</ion-skeleton-text></p>
+                                <ion-text color="secondary">
+                                  <p><ion-skeleton-text width="50%">|</ion-skeleton-text></p>
+                                </ion-text>
+            </ion-label>
+        </ion-item>
+    </ion-list>
+
+</ion-content>
+
+<ion-footer>
+  <ion-button expand="block" color="primary" col>SELECCIONE UNA AGENCIA</ion-button>
+</ion-footer>

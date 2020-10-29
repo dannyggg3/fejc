@@ -1,0 +1,80 @@
+ion-grid{
+     --background: white;
+    --padding-start: 0px;
+    --padding-end: 0px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    font-size: 0.6rem;
+}
+ion-row{
+     --background: white;
+    --padding-start: 0px;
+    --padding-end: 0px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    font-size: 0.6rem;
+}
+ion-col{
+     --background: white;
+    --padding-start: 0px;
+    --padding-end: 0px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    font-size: 0.6rem;
+}
+p{
+     --background: white;
+    --padding-start: 0px;
+    --padding-end: 0px;
+    --padding-top: 0px;
+    --padding-bottom: 0px;
+    font-size: 0.7rem;
+}
+
+.alert-tappable.alert-radio {
+    height: auto;
+    contain: content;
+}
+
+.alert-radio-label.sc-ion-alert-md,
+.alert-radio-label.sc-ion-alert-ios {
+    white-space: normal;
+}
+
+.titulo{
+    margin-left: 15px;
+}
+.icono{
+    // background-color: #fb8c00;
+    background-color: white;
+    margin-left: 20px;
+}
+.margini{
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
+}
+.cabecera{
+    // background-color: #fb8c00;
+    // height: 35px;
+}
+
+.prompt_alert .alert-message{
+	text-align: right;
+}
+.prompt_alert .alert-input{
+	border-bottom: none!important;
+    caret-color: #F58282;
+}
+.prompt_alert .alert-input-group:before {
+    content: '#';
+    display: inline-block;
+    float: right;
+    line-height: 3.5;
+    color: black;
+}
+.prompt_alert .alert-input-wrapper {
+    display: flex;
+    padding-right: 3px;
+}
+
+    

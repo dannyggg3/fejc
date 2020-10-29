@@ -1,0 +1,198 @@
+<ion-header no-border>
+  <ion-toolbar color="primary">
+    <ion-title>COMPLETE</ion-title>
+  </ion-toolbar>
+  
+</ion-header>
+
+<ion-content >
+  <ion-list>
+    <ion-item >
+      <ion-label color="primary" position="floating">Cliente:</ion-label>
+      <ion-input #origen id="origen" readonly name="origen" type="text" [(ngModel)]="cliente"    clearInput="true" inputmode="number"  required="true"  ></ion-input>
+     <ion-icon name="person" color="primary" slot="end" ></ion-icon>
+    </ion-item>
+    
+
+     <ion-item-divider>DETALLES DEL PRODUCTO</ion-item-divider>
+     <ion-grid >
+      <ion-row   class="ion-text-center " style="background-size: auto;background-color: #3880ff;height: 25px;padding: 0%;">
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+        <ion-col size="3" >
+             CODIGO
+        </ion-col>
+        <ion-col size="4" >
+             DESCRIPCION
+        </ion-col>
+        <ion-col size="2"  >
+             PRECIO
+        </ion-col>
+        <ion-col size="1"  >
+             C
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="ion-text-center" *ngFor="let item of productos" >
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin" (click)="presentAlertPrompt(item)" ></ion-icon>
+        </ion-col>
+        <ion-col size="3">
+          {{item.codigo}}
+        </ion-col>
+        <ion-col size="4">
+          {{item.descripcion}}
+        </ion-col>
+        <ion-col size="2">
+          {{item.precio}}
+         </ion-col>
+        <ion-col size="1">
+          {{item.cantidad}}
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="ion-text-left"  >
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="4">
+          SUBTOTAL
+         </ion-col>
+        <ion-col size="2">
+          ${{subtotal}}
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="ion-text-left"  >
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="4">
+          IVA
+         </ion-col>
+        <ion-col size="2">
+          ${{iva}}
+        </ion-col>
+      </ion-row>
+
+      <ion-row class="ion-text-left"  >
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="3">
+        </ion-col>
+        <ion-col size="4">
+          TOTAL
+         </ion-col>
+        <ion-col size="2">
+          ${{total}}
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-item>
+      <ion-item-divider>METODOS DE PAGO </ion-item-divider>
+      <ion-icon name="add" color="primary" slot="end" (click)="abrirModal()"></ion-icon>
+    </ion-item>
+
+    <ion-grid >
+      <ion-row   class="ion-text-center " style="background-size: auto;background-color: #3880ff;height: 25px;padding: 0%;">
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+        <ion-col size="4" >
+             MÉTODO
+        </ion-col>
+        <ion-col size="2" >
+             VALOR
+        </ion-col>
+        <ion-col size="2"  >
+             TIEMPO
+        </ion-col>
+        <ion-col size="2"  >
+             PLAZO
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+
+      <ion-row *ngFor="let item of metodos"  class="ion-text-center ">
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin" (click)="editarMetodoPago(item)"></ion-icon>
+        </ion-col>
+        <ion-col size="4" >
+             {{item.metodo.descripcion}}
+        </ion-col>
+        <ion-col size="2" >
+              {{item.valor}}
+        </ion-col>
+        <ion-col size="2"  >
+              {{item.tiempo}}
+        </ion-col>
+        <ion-col size="2"  >
+              {{item.plazo}}
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+
+      </ion-grid>
+   
+
+      <ion-item>
+        <ion-item-divider>DATOS ADICIONALES</ion-item-divider>
+        <ion-icon name="add" color="primary" slot="end" (click)="insertDatosAdicionales()"></ion-icon>
+      </ion-item>
+
+    
+
+    <ion-grid >
+      <ion-row   class="ion-text-center " style="background-size: auto;background-color: #3880ff;height: 25px;padding: 0%;">
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin"  ></ion-icon>
+        </ion-col>
+        <ion-col size="4" >
+             NOMBRE
+        </ion-col>
+        <ion-col size="6" >
+             DESCRIPCION
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+
+      <ion-row  *ngFor="let item of datos_adicionales"  class="ion-text-center ">
+        <ion-col size="1">
+          <ion-icon name="create" item-end class="iconmargin" (click)="editarDatoAdicional(item)"></ion-icon>
+        </ion-col>
+        <ion-col size="4" >
+            {{item.nombre}}
+        </ion-col>
+        <ion-col size="6" >
+            {{item.descripcion}}
+        </ion-col>
+        <ion-col size="1">
+          <ion-icon name="trash" item-end class="iconmargin" ></ion-icon>
+        </ion-col>
+      </ion-row>
+      </ion-grid>
+    </ion-list>
+</ion-content>
+
+<ion-footer>
+  
+      <ion-button *ngIf="metodos.length >=1 && datos_adicionales.length >=1 && productos.length >=1" expand="block" (click)="guardarFactura()">GUARDAR</ion-button>
+
+</ion-footer>
+

@@ -1,0 +1,80 @@
+<ion-header no-border>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>FACTURACION SIMPLE</ion-title>
+  </ion-toolbar>
+  <ion-searchbar animated
+                 (ionChange)="buscar($event)"></ion-searchbar>
+</ion-header>
+
+<ion-content>
+      
+
+      <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+              <ion-refresher-content></ion-refresher-content>
+      </ion-refresher>
+<div *ngIf="!esqueleto">
+  
+  <ion-item-group  *ngFor="let i=index ;let group of groupedContacts | filtro:textoBuscar">
+    <ion-item-divider light>{{group.letter}}</ion-item-divider>
+     <ion-item-sliding *ngFor="let contact of group.items">
+    <ion-item>
+      <ion-label >
+        <ion-text >
+          <h3>{{contact.descripcion}}</h3>
+        </ion-text>
+        <p>$ {{contact.precio}}</p>
+      </ion-label>
+      <ion-button *ngIf="contact.estado=='0'" (click)="agregarCarrito(contact,i)">
+        <ion-icon  name="add-circle"></ion-icon>
+     </ion-button>
+
+     <ion-button color="danger" *ngIf="contact.estado=='1'" (click)="quitarCarrito(contact,i)">
+      <ion-icon  name="remove-circle"></ion-icon>
+   </ion-button>
+     
+      </ion-item>   
+     </ion-item-sliding>
+  </ion-item-group>
+</div>
+
+  <ion-list *ngIf="esqueleto">
+      <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+          <ion-item *ngFor="let item of [1,1,1]"
+                      class="animated flash slow infinite">
+              <ion-skeleton-text width="70%">|</ion-skeleton-text>
+          </ion-item>
+      <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+      <ion-item *ngFor="let item of [1,1,1]"
+                  class="animated flash slow infinite">
+          <ion-skeleton-text width="70%">|</ion-skeleton-text>
+      </ion-item>
+      <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+      <ion-item *ngFor="let item of [1,1,1]"
+                  class="animated flash slow infinite">
+          <ion-skeleton-text width="70%">|</ion-skeleton-text>
+      </ion-item>
+      <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+      <ion-item *ngFor="let item of [1,1,1]"
+                  class="animated flash slow infinite">
+          <ion-skeleton-text width="70%">|</ion-skeleton-text>
+      </ion-item>
+      <ion-item-divider class="animated flash slow infinite" light><ion-skeleton-text width="5%">|</ion-skeleton-text></ion-item-divider>
+      <ion-item *ngFor="let item of [1,1,1]"
+                  class="animated flash slow infinite">
+          <ion-skeleton-text width="70%">|</ion-skeleton-text>
+      </ion-item>
+     
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+          <ion-fab-button (click)="irCarrito()" >
+              <ion-icon name="cart" style="position:relative; font-size:3em;">
+                <span style="position:absolute; top:-15px; left:5px; font-size:20px !important">2</span>
+              </ion-icon>
+          </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

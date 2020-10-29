@@ -1,0 +1,7 @@
+{
+  "name": "facDti",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

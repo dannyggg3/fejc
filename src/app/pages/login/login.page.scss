@@ -1,0 +1,22 @@
+ion-content{
+    ion-img{
+        margin-left: auto;
+        margin-right: auto;
+        padding-bottom: 10%;
+    }
+    ion-row{
+        padding-block: 30%;
+       
+        
+      ion-col{
+        padding-bottom: 10%;
+        &:last-child{
+            ion-button{
+            padding-block: 30%;
+            --color:white;
+            --background:#3b5998;
+          }
+        }
+      }
+    }
+  }
